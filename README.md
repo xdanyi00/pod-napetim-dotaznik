@@ -14,4 +14,5 @@ Hra ke stažení je v [Releases](https://github.com/xdanyi00/pod-napetim-dotazni
 ## Soubory
 - `index.html` – celý dotazník (otázky v poli `Q`)
 - `og.png` – náhled odkazu (WhatsApp, e-mail)
+- `promo.mp4`, `promo.jpg` – upoutávka na hru a její náhled (vyrábí `tools/promo` v repozitáři hry, `npm run promo`)
 - `vendor/` – pdfmake 0.3.16 (MIT, viz `pdfmake-LICENSE.txt`) s písmem Roboto (Apache License 2.0)

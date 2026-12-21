@@ -32,6 +32,9 @@ a{color:var(--amb2)}
 .top p b{color:var(--ink);font-weight:600}
 .get{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:18px}
 .get span{color:var(--mute);font-size:15px;max-width:46ch}
+.promo{grid-column:1/-1;margin:clamp(8px,2vw,16px) 0 0}
+.promo video{display:block;width:100%;max-width:860px;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:14px}
+.promo figcaption{color:var(--mute);font-size:15px;margin-top:8px;max-width:860px}
 main{max-width:1080px;margin:auto;padding:clamp(20px,3vw,36px) max(5vw,16px) 64px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
@@ -111,6 +114,13 @@ pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);borde
         <span>Ještě ji nemáš? Demo 0.1.0 pro Windows 10/11, 17 MB, bez instalace. <a href="https://github.com/xdanyi00/pod-napetim-dotaznik/releases/tag/v0.1.0-demo">Návod ke spuštění</a></span>
       </div>
     </div>
+    <figure class="promo">
+      <video controls preload="none" playsinline poster="promo.jpg" aria-label="Upoutávka na hru Pod napětím">
+        <source src="promo.mp4" type="video/mp4">
+        <a href="promo.mp4">Stáhnout upoutávku (MP4)</a>
+      </video>
+      <figcaption>Upoutávka (2 min, se zvukem): co je v demu a co chystáme dál – hledání poruch, PLC, safety, roboti a vlastní firma.</figcaption>
+    </figure>
   </div>
 </header>
 
