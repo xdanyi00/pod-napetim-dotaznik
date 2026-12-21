@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dotazník Pod napětím</title>
+<meta name="description" content="Krátký dotazník k demu naučné hry Pod napětím. Vyplnění zabere asi 5 minut, na konci vznikne PDF k odeslání.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F1419">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jak se ti hrálo Pod napětím?">
+<meta property="og:description" content="Krátký dotazník k demu hry – asi 5 minut. Díky za každou připomínku!">
+<meta property="og:image" content="https://xdanyi00.github.io/pod-napetim-dotaznik/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://xdanyi00.github.io/pod-napetim-dotaznik/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect x='56' y='56' width='912' height='912' rx='200' fill='%231B252E'/%3E%3Cpolygon points='563,172 257,580 495,580 461,852 767,444 529,444' fill='%23F5A524'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#0F1419;--p1:#131A20;--p2:#161D24;--p3:#1C252E;--line:#26313B;--line2:#34424F;--ink:#E7EDF2;--mute:#9AA9B6;--amb:#F5A524;--amb2:#FFC24D;--ok:#5DD39E;--err:#E5534B}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",Inter,system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:700;letter-spacing:-.01em}
+button,input,textarea{font:inherit;color:inherit}
+a{color:var(--amb2)}
+.top{background:linear-gradient(180deg,#18212A,var(--bg));border-bottom:1px solid var(--line);padding:clamp(24px,4vw,48px) max(5vw,16px) clamp(20px,3vw,32px)}
+.top .in{max-width:1080px;margin:auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:center}
+.top svg{width:clamp(64px,10vw,104px);height:auto;display:block}
+.top h1{font-size:clamp(30px,5vw,48px)}
+.top p{margin:10px 0 0;color:var(--mute);max-width:62ch}
+.top p b{color:var(--ink);font-weight:600}
+main{max-width:1080px;margin:auto;padding:clamp(20px,3vw,36px) max(5vw,16px) 64px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.side{position:sticky;top:20px;display:grid;gap:14px}
+@media(max-width:860px){.side{position:static;order:-1}}
+.card{background:var(--p1);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.side .card p,.side .card ol{margin:6px 0 0;color:var(--mute);font-size:15px}
+.side ol{padding-left:20px}
+.side li{margin:4px 0}
+.side h3{font-size:18px}
+.addr{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.prog{height:8px;border-radius:99px;background:var(--p3);overflow:hidden;margin-top:12px}
+.prog i{display:block;height:100%;width:0;background:var(--amb);transition:width .2s}
+.mono{font-family:"JetBrains Mono",Consolas,ui-monospace,monospace}
+section.sec{margin-bottom:28px}
+section.sec>h2{font-size:24px;margin:0 0 14px;display:flex;gap:10px;align-items:baseline}
+section.sec>h2 span{color:var(--amb);font-size:16px}
+.sh{color:var(--mute);margin:-6px 0 12px}
+.q{background:var(--p1);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.q.miss{border-color:var(--err);box-shadow:0 0 0 1px var(--err) inset}
+.q>label,.q>.lab{display:block;font-weight:600;font-size:17px}
+.q .req{color:var(--amb)}
+.q .h{color:var(--mute);font-size:14px;margin:2px 0 0}
+.q .ctl{margin-top:12px}
+input[type=text],textarea{width:100%;background:var(--bg);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font-size:16px}
+textarea{min-height:96px;resize:vertical}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--amb);outline-offset:1px;border-color:transparent}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt span{display:flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line2);background:var(--p2);cursor:pointer;user-select:none}
+.opt input:checked+span{background:#3A2A08;border-color:var(--amb);color:var(--amb2)}
+.opt input:focus-visible+span{outline:2px solid var(--amb);outline-offset:2px}
+.many .opt input:checked+span::before{content:"✓";margin-right:8px;font-weight:700}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:420px}
+.scale .opt span{justify-content:center;font-size:18px;font-weight:600}
+.ends{display:flex;justify-content:space-between;gap:12px;max-width:420px;color:var(--mute);font-size:13px;margin-top:6px}
+.ends em{font-style:normal;text-align:center}
+.na{margin-top:10px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.btn{min-height:48px;padding:0 22px;border-radius:12px;border:1px solid var(--line2);background:var(--p2);font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.pri{background:var(--amb);border-color:var(--amb);color:#14110a;font-size:17px}
+.btn:focus-visible{outline:2px solid var(--amb2);outline-offset:2px}
+.btn[disabled]{opacity:.6;cursor:default}
+.btn.link{background:none;border:0;padding:0 4px;min-height:44px;color:var(--mute);text-decoration:underline;font-weight:500}
+.msg{padding:12px 16px;border-radius:12px;margin-top:14px;display:none}
+.msg.on{display:block}
+.msg.bad{background:#2C1414;border:1px solid var(--err)}
+.msg.info{background:var(--p2);border:1px solid var(--line2)}
+pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;max-height:260px;overflow:auto;font-size:13px}
+[hidden]{display:none!important}
+#done{max-width:760px;margin:auto}
+#done h2{font-size:clamp(26px,4vw,36px);margin-bottom:8px}
+#done .lead{color:var(--mute);margin:0 0 20px}
+#done .lead b{color:var(--ink)}
+.steps{display:grid;gap:12px;margin-bottom:18px}
+.step{background:var(--p1);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.step h3{font-size:18px;margin-bottom:6px}
+.step p{margin:0 0 12px;color:var(--mute)}
+.step .actions{margin-top:0}
+.sendto{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:#3A2A08;border:1px solid var(--amb);border-radius:14px;padding:14px 18px;margin-bottom:18px}
+.sendto b{font-size:18px;color:var(--amb2);overflow-wrap:anywhere}
+.ok{color:var(--ok)}
+.foot{color:var(--mute);font-size:14px;margin-top:28px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <svg viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC24D"/><stop offset="1" stop-color="#E8901A"/></linearGradient></defs><rect x="56" y="56" width="912" height="912" rx="200" fill="#1B252E" stroke="#26313B" stroke-width="20"/><polygon points="563,172 257,580 495,580 461,852 767,444 529,444" fill="url(#g1)" stroke="#0F1419" stroke-width="18" stroke-linejoin="round"/></svg>
+    <div>
+      <h1>Jak se ti hrálo Pod napětím?</h1>
+      <p>Díky za otestování dema. Dotazník zabere asi <b>5 minut</b>. Hvězdičkou jsou označené povinné otázky, zbytek vyplň, jak chceš. Každá připomínka pomůže, i drobnost.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="formView" class="grid">
+    <form id="form" novalidate>
+      <div id="qs"></div>
+      <div class="actions">
+        <button type="submit" class="btn pri" id="make">Hotovo – vytvořit PDF</button>
+      </div>
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    </form>
+    <aside class="side">
+      <div class="card">
+        <h3>Vyplněno</h3>
+        <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+        <p><span class="mono" id="progTxt">0</span> z <span class="mono" id="progAll">0</span> otázek</p>
+      </div>
+      <div class="card">
+        <h3>Jak odpovědi poslat</h3>
+        <ol>
+          <li>Vyplň dotazník.</li>
+          <li>Klikni na <b>Hotovo – vytvořit PDF</b>.</li>
+          <li>PDF pošli e-mailem na <span class="addr">info@automatizacedanyi.com</span> nebo přes WhatsApp tomu, kdo ti dotazník poslal.</li>
+        </ol>
+        <p>Nic se neodesílá samo. Rozepsané odpovědi zůstávají jen v tomto prohlížeči, takže můžeš klidně odejít a vrátit se.</p>
+      </div>
+    </aside>
+  </div>
+
+  <section id="done" hidden aria-labelledby="doneTitle">
+    <h2 id="doneTitle" tabindex="-1">PDF je připravené <span class="ok">✓</span></h2>
+    <p class="lead">Teď už ho jen pošli. <b>Bez odeslání se odpovědi nikam nedostanou.</b></p>
+    <div class="sendto">
+      <span>Posílej na</span><b id="addr">info@automatizacedanyi.com</b>
+      <button type="button" class="btn" id="copyAddr">Zkopírovat adresu</button>
+    </div>
+    <div class="steps">
+      <div class="step" id="stepShare" hidden>
+        <h3>Na mobilu nebo tabletu</h3>
+        <p>Otevře se nabídka sdílení – vyber e-mail (Gmail, Outlook…) nebo WhatsApp.</p>
+        <div class="actions"><button type="button" class="btn pri" id="share">Sdílet PDF</button></div>
+      </div>
+      <div class="step">
+        <h3 id="pcTitle">Stáhnout a poslat e-mailem</h3>
+        <p>1. Stáhni PDF. 2. Otevři e-mail a stažené PDF přilož. E-mail už obsahuje odpovědi i jako text, takže když přílohu zapomeneš, nic se neztratí.</p>
+        <div class="actions">
+          <button type="button" class="btn pri" id="download">Stáhnout PDF</button>
+          <a class="btn" id="mail" href="mailto:info@automatizacedanyi.com">Otevřít e-mail</a>
+        </div>
+      </div>
+      <div class="step">
+        <h3>Když nic z toho nejde</h3>
+        <p>Zkopíruj odpovědi jako text a vlož je do e-mailu nebo zprávy na WhatsAppu.</p>
+        <div class="actions"><button type="button" class="btn" id="copyText">Zkopírovat odpovědi jako text</button></div>
+        <pre id="plain" hidden></pre>
+      </div>
+    </div>
+    <div class="msg" id="doneMsg" role="status" aria-live="polite"></div>
+    <div class="actions">
+      <button type="button" class="btn" id="back">Upravit odpovědi</button>
+      <button type="button" class="btn link" id="wipe">Smazat odpovědi z tohoto prohlížeče</button>
+    </div>
+  </section>
+
+  <p class="foot">Pod napětím – naučná hra pro elektrikáře a programátory PLC · Bc. Ivo Danyi, <a href="https://automatizacedanyi.com">automatizacedanyi.com</a></p>
+</main>
+
+<script>
+{
+const ADDR='info@automatizacedanyi.com';
+const SUBJECT='Dotazník Pod napětím';
+const DRAFT='pod-napetim-dotaznik:v1';
+const Q=[
+ {s:'O tobě'},
+ {id:'name',t:'text',q:'Jméno nebo přezdívka',h:'Nepovinné. Pomůže, když se budu chtít doptat.'},
+ {id:'role',t:'one',req:1,q:'Jaká je tvoje praxe?',o:['Elektrikář / údržbář','PLC programátor / integrátor','Student SPŠ / učeň','Bez elektro praxe']},
+ {id:'device',t:'many',q:'Na jakém zařízení se hrálo?',o:['Počítač s myší','Notebook s touchpadem','Dotyková obrazovka']},
+ {id:'jobs',t:'one',req:1,q:'Kolik zakázek máš hotových?',o:['0','1','2','3','4','5','Všech 6']},
+ {s:'Hodnocení',h:'1 = nejhorší, 5 = nejlepší'},
+ {id:'fun',t:'scale',req:1,q:'Jak tě hra bavila?',lo:'Nudila',hi:'Moc bavila'},
+ {id:'clarity',t:'scale',req:1,q:'Bylo jasné, co máš dělat?',lo:'Vůbec',hi:'Úplně'},
+ {id:'difficulty',t:'scale',req:1,q:'Jak těžké to bylo?',lo:'Moc lehké',mid:'Akorát',hi:'Moc těžké'},
+ {id:'wiring',t:'scale',req:1,q:'Jak se zapojovalo ve 3D (přístroje, svorky, vodiče)?',lo:'Trápení',hi:'Snadno'},
+ {id:'realism',t:'scale',na:'Nedokážu posoudit',q:'Odpovídá zapojení a chování obvodu praxi?',lo:'Vůbec',hi:'Přesně'},
+ {id:'voice',t:'scale',na:'Bez hlasu',q:'Hlas Mistra Franty',lo:'Ruší',hi:'Skvělý'},
+ {id:'sounds',t:'scale',na:'Bez zvuku',q:'Zvuky (stykače, jističe, motor, zkrat)',lo:'Ruší',hi:'Skvělé'},
+ {id:'recommend',t:'scale',req:1,q:'Doporučíš hru kolegům nebo studentům?',lo:'Určitě ne',hi:'Určitě ano'},
+ {s:'Zakázky'},
+ {id:'stuck',t:'many',q:'Ve kterých zakázkách to drhlo?',o:['1 · Rozsviť dílnu','2 · Schodišťové osvětlení','3 · Ochrana obvodu','4 · Ovládání motoru','5 · START/STOP se samodržením','6 · Reverzace motoru','Nikde']},
+ {id:'stuckWhy',t:'area',q:'Co tě zdrželo?',h:'Co nebylo jasné, co nešlo ovládat, co hra nevysvětlila.'},
+ {s:'Odborná kontrola'},
+ {id:'error',t:'one',q:'Je ve hře odborná chyba?',h:'Zapojení, značení, barvy vodičů, normy, schéma, věty mistra.',o:['Ne','Ano','Nedokážu posoudit']},
+ {id:'errorText',t:'area',q:'Jakou chybu a kde?',h:'Zakázka, přístroj, svorka nebo věta mistra – a jak by to mělo být správně.'},
+ {s:'Tvůj názor'},
+ {id:'liked',t:'area',q:'Co se ti nejvíc líbilo?'},
+ {id:'change',t:'area',q:'Co bys změnil(a) nebo co ti chybělo?'},
+ {id:'bugs',t:'area',q:'Chyby ve hře',h:'Co se pokazilo, zamrzlo nebo špatně zobrazilo. Kde to bylo a co se zrovna dělalo.'},
+ {id:'next',t:'many',q:'Co by tě bavilo v dalších dílech?',o:['Hledání poruch','Programování PLC (LAD, ST)','Safety (nouzové zastavení, bezpečnostní relé)','Frekvenční měniče','Roboti','Elektroinstalace v domě']},
+];
+const QS=Q.filter(q=>q.id);
+const SCALE=['1','2','3','4','5'];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- form ---------- */
+const optHtml=(id,type,vals,labels,idFor)=>vals.map((v,i)=>`<label class="opt"><input type="${type}" name="${id}" id="${idFor?idFor(i):id+'-'+i}" value="${esc(v)}"><span>${esc(labels?labels[i]:v)}</span></label>`).join('');
+const qHtml=q=>{
+  const req=q.req?' <span class="req" aria-label="povinné">*</span>':'';
+  const hint=q.h?`<p class="h">${esc(q.h)}</p>`:'';
+  if(q.t==='text')return `<div class="q" data-q="${q.id}"><label for="${q.id}">${esc(q.q)}${req}</label>${hint}<div class="ctl"><input type="text" id="${q.id}" maxlength="80" autocomplete="name"></div></div>`;
+  if(q.t==='area')return `<div class="q" data-q="${q.id}"><label for="${q.id}">${esc(q.q)}${req}</label>${hint}<div class="ctl"><textarea id="${q.id}" maxlength="3000"></textarea></div></div>`;
+  const head=`<div class="lab">${esc(q.q)}${req}</div>${hint}`;
+  if(q.t==='one')return `<div class="q" data-q="${q.id}" role="radiogroup" aria-label="${esc(q.q)}">${head}<div class="ctl opts">${optHtml(q.id,'radio',q.o)}</div></div>`;
+  if(q.t==='many')return `<div class="q many" data-q="${q.id}" role="group" aria-label="${esc(q.q)}">${head}<div class="ctl opts">${optHtml(q.id,'checkbox',q.o)}</div></div>`;
+  return `<div class="q" data-q="${q.id}" role="radiogroup" aria-label="${esc(q.q)}">${head}<div class="ctl"><div class="scale">${optHtml(q.id,'radio',SCALE)}</div><div class="ends"><em>1 · ${esc(q.lo)}</em>${q.mid?`<em>3 · ${esc(q.mid)}</em>`:''}<em>5 · ${esc(q.hi)}</em></div>${q.na?`<div class="opts na">${optHtml(q.id,'radio',['na'],[q.na],()=>q.id+'-na')}</div>`:''}</div></div>`;
+};
+{
+  let out='',n=0;
+  for(const q of Q){
+    if(q.s){out+=(n?'</section>':'')+`<section class="sec"><h2><span class="mono">${++n}</span>${esc(q.s)}</h2>${q.h?`<p class="sh">${esc(q.h)}</p>`:''}`}
+    else out+=qHtml(q);
+  }
+  $('qs').innerHTML=out+'</section>';
+}
+
+const val=q=>{
+  if(q.t==='text'||q.t==='area')return $(q.id).value.trim();
+  if(q.t==='many')return [...document.querySelectorAll(`input[name="${q.id}"]:checked`)].map(e=>e.value);
+  return document.querySelector(`input[name="${q.id}"]:checked`)?.value??'';
+};
+const filled=q=>{const v=val(q);return Array.isArray(v)?v.length>0:v!==''};
+const collect=()=>Object.fromEntries(QS.map(q=>[q.id,val(q)]));
+const fill=data=>{
+  for(const q of QS){
+    const v=data?.[q.id];
+    if(q.t==='text'||q.t==='area'){$(q.id).value=typeof v==='string'?v:'';continue}
+    const list=Array.isArray(v)?v.map(String):[String(v??'')];
+    document.querySelectorAll(`input[name="${q.id}"]`).forEach(e=>{e.checked=list.includes(e.value)});
+  }
+};
+const progress=()=>{const n=QS.filter(filled).length;$('progTxt').textContent=n;$('progAll').textContent=QS.length;$('progBar').style.width=Math.round(n/QS.length*100)+'%'};
+const saveDraft=()=>{try{localStorage.setItem(DRAFT,JSON.stringify(collect()))}catch{}};
+try{const d=JSON.parse(localStorage.getItem(DRAFT)||'null');if(d&&typeof d==='object')fill(d)}catch{}
+progress();
+
+/* ---------- text and PDF ---------- */
+const label=(q,v)=>{
+  if(q.t==='scale')return v==='na'?q.na:v?`${v} z 5`:'';
+  return Array.isArray(v)?v.join(', '):v;
+};
+const today=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return {iso:`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`,cz:`${d.getDate()}. ${d.getMonth()+1}. ${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`}};
+const asText=d=>{
+  const out=[`${SUBJECT} (${today().cz})`];
+  for(const q of Q){
+    if(q.s){out.push('',`== ${q.s} ==`);continue}
+    const t=label(q,d[q.id]);
+    if(t)out.push(q.t==='area'?`${q.q}:\n${t}`:`${q.q}: ${t}`);
+  }
+  return out.join('\n');
+};
+const fileName=d=>{
+  const slug=String(d.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30);
+  return `dotaznik-pod-napetim${slug?'-'+slug:''}-${today().iso}.pdf`;
+};
+
+const loadScript=src=>new Promise((ok,fail)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=fail;document.head.append(s)});
+let lib=null;
+const pdfLib=()=>lib??=loadScript('vendor/pdfmake.min.js').then(()=>loadScript('vendor/vfs_fonts.js')).then(()=>window.pdfMake);
+
+const pdfDoc=d=>{
+  const content=[
+    {text:'Pod napětím',style:'kicker'},
+    {text:'Dotazník k demu hry',style:'h1'},
+    {text:`Vyplněno ${today().cz}${d.name?' · '+d.name:''}`,style:'meta'},
+  ];
+  let rows=null;
+  const flush=()=>{if(rows)content.push({table:{widths:['42%','*'],body:rows},layout:{hLineWidth:(i,n)=>i===0||i===n.table.body.length?0:.6,vLineWidth:()=>0,hLineColor:'#DADDE1',paddingTop:()=>6,paddingBottom:()=>6,paddingLeft:()=>0,paddingRight:()=>8}})};
+  for(const q of Q){
+    if(q.s){flush();rows=[];content.push({text:q.s,style:'h2'});continue}
+    const t=label(q,d[q.id]);
+    rows.push([{text:q.q,style:'q'},t?{text:t}:{text:'—',color:'#A0A6AD'}]);
+  }
+  flush();
+  return {
+    pageSize:'A4',pageMargins:[48,48,48,56],
+    info:{title:SUBJECT,author:d.name||'tester',subject:'Zpětná vazba k demu Pod napětím',keywords:JSON.stringify(d)},
+    footer:(cur,total)=>({text:`Pod napětím · dotazník · strana ${cur} z ${total}`,alignment:'center',fontSize:8,color:'#8A9199',margin:[0,24,0,0]}),
+    content,
+    styles:{
+      kicker:{fontSize:10,bold:true,color:'#C07A00'},
+      h1:{fontSize:22,bold:true,color:'#14161A',margin:[0,2,0,4]},
+      meta:{fontSize:10,color:'#5B636B',margin:[0,0,0,6]},
+      h2:{fontSize:13,bold:true,color:'#C07A00',margin:[0,16,0,4]},
+      q:{color:'#4A525A'},
+    },
+    defaultStyle:{fontSize:10.5,lineHeight:1.2,color:'#14161A'},
+  };
+};
+
+/* ---------- messages ---------- */
+const msg=(id,kind,html)=>{const m=$(id);m.className='msg on '+kind;m.innerHTML=html};
+const copy=async text=>{
+  try{await navigator.clipboard.writeText(text);return true}catch{}
+  try{const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();return ok}catch{return false}
+};
+const flash=(btn,text)=>{const was=btn.dataset.label||btn.textContent;btn.dataset.label=was;btn.textContent=text;setTimeout(()=>{btn.textContent=was},2000)};
+
+/* ---------- flow ---------- */
+let blob=null,name='',data=null;
+const show=done=>{
+  $('formView').hidden=done;$('done').hidden=!done;
+  scrollTo(0,0);
+  if(done)$('doneTitle').focus({preventScroll:true});
+};
+
+$('form').addEventListener('input',e=>{progress();saveDraft();e.target.closest('.q')?.classList.remove('miss');pdfLib().catch(()=>{lib=null})},{passive:true});
+$('form').addEventListener('change',()=>{progress();saveDraft()});
+
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  document.querySelectorAll('.q.miss').forEach(x=>x.classList.remove('miss'));
+  const missing=QS.filter(q=>q.req&&!filled(q));
+  if(missing.length){
+    for(const q of missing)document.querySelector(`[data-q="${q.id}"]`).classList.add('miss');
+    document.querySelector(`[data-q="${missing[0].id}"]`).scrollIntoView({block:'center'});
+    msg('msg','bad',`Chybí ještě ${missing.length===1?'jedna povinná otázka':missing.length<5?missing.length+' povinné otázky':missing.length+' povinných otázek'} (označené červeně).`);
+    return;
+  }
+  $('msg').className='msg';
+  data=collect();saveDraft();
+  const text=asText(data);
+  $('plain').textContent=text;
+  const body=text.length>1700?text.slice(0,1700)+'\n…\n(celé odpovědi jsou v přiloženém PDF)':text;
+  $('mail').href=`mailto:${ADDR}?subject=${encodeURIComponent(SUBJECT+(data.name?' – '+data.name:''))}&body=${encodeURIComponent('Dobrý den,\nposílám vyplněný dotazník (PDF v příloze).\n\n'+body)}`;
+  const btn=$('make');btn.disabled=true;btn.textContent='Vytvářím PDF…';
+  blob=null;name=fileName(data);
+  try{
+    const pdfMake=await pdfLib();
+    blob=await pdfMake.createPdf(pdfDoc(data)).getBlob();
+  }catch{lib=null}
+  btn.disabled=false;btn.textContent='Hotovo – vytvořit PDF';
+  const file=blob&&new File([blob],name,{type:'application/pdf'});
+  const canShare=!!(file&&navigator.canShare?.({files:[file]}));
+  $('stepShare').hidden=!canShare;
+  $('pcTitle').textContent=canShare?'Nebo stažením':'Stáhnout a poslat e-mailem';
+  $('download').hidden=!blob;
+  $('doneMsg').className='msg';
+  if(!blob){
+    $('plain').hidden=false;
+    msg('doneMsg','bad','PDF se nepodařilo vytvořit (asi kvůli připojení). Pošli odpovědi jako text – tlačítkem <b>Otevřít e-mail</b> nebo je zkopíruj.');
+  }
+  show(true);
+});
+
+$('share').addEventListener('click',async()=>{
+  if(!blob)return;
+  const file=new File([blob],name,{type:'application/pdf'});
+  try{
+    await navigator.share({files:[file],title:SUBJECT,text:`${SUBJECT} – posílám na ${ADDR}`});
+    msg('doneMsg','info','Díky! Pokud se PDF neodeslalo, zkus to znovu nebo použij e-mail.');
+  }catch(err){
+    if(err?.name!=='AbortError')msg('doneMsg','bad','Sdílení tady nejde. Stáhni PDF a pošli ho e-mailem, nebo zkopíruj odpovědi jako text.');
+  }
+});
+$('download').addEventListener('click',()=>{
+  if(!blob)return;
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  msg('doneMsg','info',`PDF se stáhlo jako <b>${esc(name)}</b> (najdeš ho ve složce Stažené soubory). Teď otevři e-mail a přilož ho.`);
+});
+$('copyText').addEventListener('click',async()=>{
+  const ok=await copy($('plain').textContent);
+  $('plain').hidden=false;
+  flash($('copyText'),ok?'Zkopírováno ✓':'Označ text níže a zkopíruj ho');
+});
+$('copyAddr').addEventListener('click',async()=>{flash($('copyAddr'),await copy(ADDR)?'Zkopírováno ✓':'Nepovedlo se')});
+$('back').addEventListener('click',()=>show(false));
+let wipeArmed=false;
+$('wipe').addEventListener('click',()=>{
+  if(!wipeArmed){wipeArmed=true;$('wipe').textContent='Opravdu smazat? Klikni znovu.';setTimeout(()=>{wipeArmed=false;$('wipe').textContent='Smazat odpovědi z tohoto prohlížeče'},4000);return}
+  try{localStorage.removeItem(DRAFT)}catch{}
+  $('form').reset();fill({});progress();blob=null;wipeArmed=false;
+  $('wipe').textContent='Smazat odpovědi z tohoto prohlížeče';
+  show(false);
+  msg('msg','info','Odpovědi jsou z tohoto prohlížeče smazané.');
+});
+}
+</script>
+</body>
+</html>
