@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dotazník Pod napětím</title>
-<meta name="description" content="Krátký dotazník k demu naučné hry Pod napětím. Vyplnění zabere asi 5 minut, na konci vznikne PDF k odeslání.">
+<meta name="description" content="Demo naučné hry Pod napětím ke stažení pro Windows a krátký dotazník pro testery. Vyplnění zabere asi 5 minut, na konci vznikne PDF k odeslání.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0F1419">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Jak se ti hrálo Pod napětím?">
-<meta property="og:description" content="Krátký dotazník k demu hry – asi 5 minut. Díky za každou připomínku!">
+<meta property="og:description" content="Stáhni demo naučné hry pro elektrikáře (Windows) a po dohrání vyplň krátký dotazník – asi 5 minut.">
 <meta property="og:image" content="https://xdanyi00.github.io/pod-napetim-dotaznik/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -30,6 +30,8 @@ a{color:var(--amb2)}
 .top h1{font-size:clamp(30px,5vw,48px)}
 .top p{margin:10px 0 0;color:var(--mute);max-width:62ch}
 .top p b{color:var(--ink);font-weight:600}
+.get{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:18px}
+.get span{color:var(--mute);font-size:15px;max-width:46ch}
 main{max-width:1080px;margin:auto;padding:clamp(20px,3vw,36px) max(5vw,16px) 64px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
@@ -104,6 +106,10 @@ pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);borde
     <div>
       <h1>Jak se ti hrálo Pod napětím?</h1>
       <p>Díky za otestování dema. Dotazník zabere asi <b>5 minut</b>. Hvězdičkou jsou označené povinné otázky, zbytek vyplň, jak chceš. Každá připomínka pomůže, i drobnost.</p>
+      <div class="get">
+        <a class="btn pri" id="getGame" href="https://github.com/xdanyi00/pod-napetim-dotaznik/releases/download/v0.1.0-demo/PodNapetim-0.1.0-demo.exe">Stáhnout hru pro Windows</a>
+        <span>Ještě ji nemáš? Demo 0.1.0 pro Windows 10/11, 17 MB, bez instalace. <a href="https://github.com/xdanyi00/pod-napetim-dotaznik/releases/tag/v0.1.0-demo">Návod ke spuštění</a></span>
+      </div>
     </div>
   </div>
 </header>

@@ -3,6 +3,9 @@
 Statická stránka s dotazníkem pro testery dema hry Pod napětím.
 Běží na GitHub Pages: https://xdanyi00.github.io/pod-napetim-dotaznik/
 
+Hra ke stažení je v [Releases](https://github.com/xdanyi00/pod-napetim-dotaznik/releases) jako příloha
+(`PodNapetim-0.1.0-demo.exe` + `NAVOD.txt`), ne v gitu. Zdrojový kód hry je v soukromém repozitáři.
+
 - Nic neodesílá na server. Tester vyplní dotazník, stránka v prohlížeči vytvoří PDF
   a tester ho pošle na info@automatizacedanyi.com (sdílení na mobilu, stažení + e-mail, nebo text).
 - Rozepsané odpovědi se ukládají jen do `localStorage` prohlížeče testera.
